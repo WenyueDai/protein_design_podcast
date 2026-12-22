@@ -767,14 +767,14 @@ llm:
   #   google/gemma-3-27b-it:free           — 404 (removed earlier)
   #   qwen/qwen3.8-27b:free               — 404 as of 2026-11-20 (moved to paid-only)
   #   poolside/laguna-s-2.1:free          — 404 as of 2026-11-20 (dropped by OpenRouter)
-  model: "baidu/ernie-5.5-flash-preview:free"
+  #   baidu/ernie-5.5-flash-preview:free  — gone from free tier as of 2026-12-22
+  #   inclusionai/ling-3.2-flash:free     — gone from free tier as of 2026-12-22
+  #   z-ai/glm-5.3:free                   — returns empty content on synthesis (2026-12-22)
+  model: "google/gemma-4-31b-it:free"
   model_fallbacks:
-    - "google/gemma-4-31b-it:free"
     - "google/gemma-4-26b-a4b-it:free"
-    - "inclusionai/ling-3.2-flash:free"
-  analysis_model: "baidu/ernie-5.5-flash-preview:free"
+  analysis_model: "google/gemma-4-31b-it:free"
   analysis_model_fallbacks:
-    - "google/gemma-4-31b-it:free"
     - "google/gemma-4-26b-a4b-it:free"
   api_key_env: "OPENROUTER_API_KEY"
   temperature: 0.25
