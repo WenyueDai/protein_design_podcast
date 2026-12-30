@@ -66,7 +66,9 @@ _DISCOVERY_EXCLUDE = (
     "nemotron-3",      # nvidia/nemotron-3-ultra-550b and nemotron-3.5-* all silent
     "particle-ai/",    # particle-ai/particle-1 returns empty content
     "recursive/",      # recursive/flint-v1.0 returns empty content
-    "z-ai/",           # z-ai/glm-5.3 returns empty content on synthesis (2026-12-22)
+    "z-ai",            # z-ai/glm-5.3 and ~z-ai/glm-latest share same overloaded upstream (2026-12-22)
+    "liquid/lfm-3-1.7b",  # returns empty content on synthesis (2026-12-29)
+    "toolcall",        # scaledown/toolcall requires non-empty tools array — not a chat model
 )
 
 
