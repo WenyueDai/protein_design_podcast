@@ -66,6 +66,9 @@ _DISCOVERY_EXCLUDE = (
     "nemotron-3",      # nvidia/nemotron-3-ultra-550b and nemotron-3.5-* all silent
     "particle-ai/",    # particle-ai/particle-1 returns empty content
     "recursive/",      # recursive/flint-v1.0 returns empty content
+    "z-ai",            # z-ai/glm-5.3 and ~z-ai/glm-latest share same overloaded upstream (2026-12-22)
+    "liquid/lfm-3-1.7b",  # returns empty content on synthesis (2026-12-29)
+    "toolcall",        # scaledown/toolcall requires non-empty tools array — not a chat model
 )
 
 
@@ -833,6 +836,7 @@ def build_podcast_script_llm_synthesis(
     sections: List[str] = []
     for idx, (title, instruction) in enumerate(_SYNTHESIS_SECTIONS, 1):
         if idx > 1:
+            time.sleep(60)  # let the OpenRouter 20-req/min free quota recover between sections
             prior_text = "\n\n".join(
                 f"[Section {j}: {_SYNTHESIS_SECTIONS[j - 1][0]}]\n{seg}"
                 for j, seg in enumerate(sections, 1)
